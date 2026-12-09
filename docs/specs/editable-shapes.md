@@ -1,6 +1,6 @@
 # Editable shapes stored in the file
 
-Version **0.19.0** · Status 📝 spec · Decisions D4, D5
+Version **0.20.0** · Status 📝 spec · Decisions D4, D5
 
 **Goal:** when you reopen a saved image, its shapes can still be selected and edited.
 

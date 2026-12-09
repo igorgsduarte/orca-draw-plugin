@@ -18,23 +18,23 @@ then hand the result to a terminal agent.
 | 0.1.1 | [Select, move and resize](specs/select-move-resize.md) · [floating toolbar](specs/toolbar.md#floating-translucent-bar) | ✅ | `V` |
 | 0.2.0 | [Copy to clipboard](specs/copy-to-clipboard.md) · [arrow](specs/arrow.md) · [text S/M/L](specs/text.md) · [color popup](specs/toolbar.md#color-popup) | ✅ | `Ctrl+Shift+C` `A` `T` `C` |
 | 0.3.0 | [Send to terminal](specs/send-to-terminal.md) | ✅ | `Ctrl+Enter` |
-| 0.4.0 | [Numbered markers](specs/markers.md) | 📝 | `M` |
-| 0.5.0 | [PNG metadata: marks and snapshot info](specs/png-metadata.md) | 📝 | |
-| 0.6.0 | [Blender snapshot skill](specs/blender-snapshot-skill.md) | 📝 | `/blender-canvas` |
-| 0.7.0 | [Flyout toolbar](specs/toolbar.md#flyout-groups) | 📝 | |
-| 0.8.0 | [Redact](specs/redact.md) | 📝 | `B` |
-| 0.9.0 | [Highlighter](specs/highlighter.md) | 📝 | `H` |
-| 0.10.0 | [Spotlight](specs/spotlight.md) | 📝 | `S` |
-| 0.11.0 | [Remember tool and style](specs/preferences.md#remember-tool-and-style) | 📝 | |
-| 0.12.0 | [Object eraser](specs/object-eraser.md) | 📝 | `X` |
-| 0.13.0 | [Duplicate, copy and paste shapes](specs/shape-clipboard.md) | 📝 | `Ctrl+D` `Ctrl+C` `Ctrl+V` |
-| 0.14.0 | [Layer order](specs/layer-order.md) | 📝 | `Ctrl+[ ]` |
-| 0.15.0 | [Line styles and curved arrows](specs/line-styles.md) | 📝 | |
-| 0.16.0 | [Callout](specs/callout.md) | 📝 | `Q` |
-| 0.17.0 | [Frame: crop and extend](specs/frame.md) | 📝 | `K` |
-| 0.18.0 | [Plugin settings](specs/preferences.md#plugin-settings) | 📝 | |
-| 0.19.0 | [Editable shapes stored in the file](specs/editable-shapes.md) | 📝 | |
-| 0.20.0 | [Paste or drop an image](specs/paste-image.md) | 📝 | `Ctrl+V` |
+| 0.4.0 | [Paste or drop an image](specs/paste-image.md) | 📝 | `Ctrl+V` |
+| 0.5.0 | [Numbered markers](specs/markers.md) | 📝 | `M` |
+| 0.6.0 | [PNG metadata: marks and snapshot info](specs/png-metadata.md) | 📝 | |
+| 0.7.0 | [Blender snapshot skill](specs/blender-snapshot-skill.md) | 📝 | `/blender-canvas` |
+| 0.8.0 | [Flyout toolbar](specs/toolbar.md#flyout-groups) | 📝 | |
+| 0.9.0 | [Redact](specs/redact.md) | 📝 | `B` |
+| 0.10.0 | [Highlighter](specs/highlighter.md) | 📝 | `H` |
+| 0.11.0 | [Spotlight](specs/spotlight.md) | 📝 | `S` |
+| 0.12.0 | [Remember tool and style](specs/preferences.md#remember-tool-and-style) | 📝 | |
+| 0.13.0 | [Object eraser](specs/object-eraser.md) | 📝 | `X` |
+| 0.14.0 | [Duplicate, copy and paste shapes](specs/shape-clipboard.md) | 📝 | `Ctrl+D` `Ctrl+C` `Ctrl+V` |
+| 0.15.0 | [Layer order](specs/layer-order.md) | 📝 | `Ctrl+[ ]` |
+| 0.16.0 | [Line styles and curved arrows](specs/line-styles.md) | 📝 | |
+| 0.17.0 | [Callout](specs/callout.md) | 📝 | `Q` |
+| 0.18.0 | [Frame: crop and extend](specs/frame.md) | 📝 | `K` |
+| 0.19.0 | [Plugin settings](specs/preferences.md#plugin-settings) | 📝 | |
+| 0.20.0 | [Editable shapes stored in the file](specs/editable-shapes.md) | 📝 | |
 | 0.21.0 | [Save as copy](specs/save-as-copy.md) | 📝 | `Ctrl+Shift+S` |
 
 ✅ shipped · 📝 spec ready. Earlier docs called the first versions "v1" and "v1.1"; they are
@@ -76,7 +76,7 @@ The decisions behind the first versions are in [core-editor.md](specs/core-edito
    and others may not, so this needs checking.
 3. **File size:** editable shapes make a PNG about 2× larger. The `keepEditable` setting turns
    them off, and the README must say so.
-4. **Flyout toolbar:** a UX change. Review screenshots before building 0.7.0.
+4. **Flyout toolbar:** a UX change. Review screenshots before building 0.8.0.
 5. **Shape vs image clipboard:** "newest wins" may surprise users. The fallback is that
    `Ctrl+Shift+V` always pastes an image.
 6. **Blender skill:** can `orca file open` open a file outside the workspace? Does a viewport

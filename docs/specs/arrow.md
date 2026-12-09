@@ -10,4 +10,4 @@ Version **0.2.0** · Status ✅ shipped · Key `A`
 - **Model:** `{ kind: 'arrow', from, to }` and a style.
 
 Curved arrows and heads at the start or at both ends are in [line-styles.md](line-styles.md)
-(0.15.0).
+(0.16.0).

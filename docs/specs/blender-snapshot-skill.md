@@ -1,6 +1,6 @@
 # Blender snapshot skill
 
-Version **0.6.0** · Status 📝 spec · Decision D9
+Version **0.7.0** · Status 📝 spec · Decision D9
 
 **Goal:** annotate a 3D scene the way you annotate a screenshot. A Claude Code skill asks the
 **running Blender** to render a view, then opens the render as a tab in Orca. You draw markers,
@@ -169,8 +169,8 @@ this?", "delete everything in the box"), using the resolved objects. Then it run
 
 | # | Change | When |
 |---|---|---|
-| **P1** | `editor/pngmeta.ts`: read and write PNG `tEXt` chunks (pure, with tests). **On load**, read `orca-snap` and show a badge: *Blender · Camera · Scene*. **On save** of a PNG, copy the original's `tEXt` chunks (so `orca-snap` survives) and write an `orca-marks` chunk with every shape in image pixels. Copy and Send files carry the same chunks. Its spec is [png-metadata.md](png-metadata.md). | 0.5.0, before the skill |
-| P2 | Send already works with it: the Send file carries both chunks, so `resolve <sent path>` works. | 0.3.0 + 0.5.0 |
+| **P1** | `editor/pngmeta.ts`: read and write PNG `tEXt` chunks (pure, with tests). **On load**, read `orca-snap` and show a badge: *Blender · Camera · Scene*. **On save** of a PNG, copy the original's `tEXt` chunks (so `orca-snap` survives) and write an `orca-marks` chunk with every shape in image pixels. Copy and Send files carry the same chunks. Its spec is [png-metadata.md](png-metadata.md). | 0.6.0, before the skill |
+| P2 | Send already works with it: the Send file carries both chunks, so `resolve <sent path>` works. | 0.3.0 + 0.6.0 |
 | P3 | A **Re-render** button on snaps: it types `/blender-canvas snap --like <id>` into the agent terminal, without Enter (D3). It needs `terminal:send`. | Backlog |
 | P4 | **Object name on hover:** `snap` also renders an object-index pass and stores it with a name table in an `orca-ids` chunk (compressed). The plugin shows the object under the pointer. | Later |
 

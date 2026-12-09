@@ -1,6 +1,6 @@
 # Redact
 
-Version **0.8.0** · Status 📝 spec · Key `B` · Decision D6
+Version **0.9.0** · Status 📝 spec · Key `B` · Decision D6
 
 Hide secrets (tokens, emails, names) before sharing a screenshot.
 
@@ -19,4 +19,4 @@ Hide secrets (tokens, emails, names) before sharing a screenshot.
 ## Acceptance
 
 - The flattened output has no original pixels left under a solid box.
-- A test decodes the stored base after a save and checks the redacted area (from 0.19.0).
+- A test decodes the stored base after a save and checks the redacted area (from 0.20.0).

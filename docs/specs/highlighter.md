@@ -1,6 +1,6 @@
 # Highlighter
 
-Version **0.9.0** · Status 📝 spec · Key `H`
+Version **0.10.0** · Status 📝 spec · Key `H`
 
 - A freehand stroke with a **square cap**, **3× the stroke width** and **35% opacity**, blended
   with `multiply`, so the text underneath stays readable.

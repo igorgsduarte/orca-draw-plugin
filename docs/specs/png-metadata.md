@@ -1,6 +1,6 @@
 # PNG metadata: marks and snapshot info
 
-Version **0.5.0** · Status 📝 spec · Change P1 of the [Blender skill](blender-snapshot-skill.md)
+Version **0.6.0** · Status 📝 spec · Change P1 of the [Blender skill](blender-snapshot-skill.md)
 
 **Goal:** an agent can read *what* was drawn, not just see the pixels. Every PNG the plugin writes
 carries a list of the drawn shapes in image pixels, and the metadata the file already had

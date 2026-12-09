@@ -1,6 +1,6 @@
 # Frame: crop and extend
 
-Version **0.17.0** · Status 📝 spec · Key `K`
+Version **0.18.0** · Status 📝 spec · Key `K`
 
 One idea covers both cases: a **frame** rectangle in image coordinates.
 

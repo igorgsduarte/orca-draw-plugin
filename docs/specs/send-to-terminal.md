@@ -44,7 +44,7 @@ in double quotes. Claude Code treats an image path in its prompt as an attachmen
 **Temp files:** Send files are kept for **24 hours, at most 50**, because the agent may read them
 minutes later. Copy files keep their own limit (the last 5).
 
-**Metadata** (arrives in [0.5.0](png-metadata.md)): the sent PNG carries an `orca-marks` text chunk, which lists the shapes in image
+**Metadata** (arrives in [0.6.0](png-metadata.md)): the sent PNG carries an `orca-marks` text chunk, which lists the shapes in image
 pixels. The [Blender skill](blender-snapshot-skill.md) reads it.
 
 ## Errors

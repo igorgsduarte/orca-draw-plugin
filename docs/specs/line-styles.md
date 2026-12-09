@@ -1,6 +1,6 @@
 # Line styles and curved arrows
 
-Version **0.15.0** · Status 📝 spec
+Version **0.16.0** · Status 📝 spec
 
 A **style popup**, like the color popup, appears while a line, arrow, rectangle, ellipse or pen
 tool is active or such a shape is selected.

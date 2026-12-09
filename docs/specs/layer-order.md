@@ -1,6 +1,6 @@
 # Layer order
 
-Version **0.14.0** · Status 📝 spec
+Version **0.15.0** · Status 📝 spec
 
 Changes the order of the selected shape. The same actions are in a small "⋯" menu on the
 selection.

@@ -2,7 +2,7 @@
 
 ## Remember tool and style
 
-Version **0.11.0** · Status 📝 spec · Access `storage:own`
+Version **0.12.0** · Status 📝 spec · Access `storage:own`
 
 - The last **tool, color, width, fill, text size and redact mode**, and the **Send target** for
   each workspace, are saved in `orca.storage` and restored when the editor opens.
@@ -10,7 +10,7 @@ Version **0.11.0** · Status 📝 spec · Access `storage:own`
 
 ## Plugin settings
 
-Version **0.18.0** · Status 📝 spec · Access `settings:own`
+Version **0.19.0** · Status 📝 spec · Access `settings:own`
 
 | Key | Type | Default | Purpose |
 |---|---|---|---|

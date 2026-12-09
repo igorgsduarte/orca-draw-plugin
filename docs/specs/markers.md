@@ -1,6 +1,6 @@
 # Numbered markers
 
-Version **0.4.0** · Status 📝 spec · Keys `M`, renumber `Shift+M`
+Version **0.5.0** · Status 📝 spec · Keys `M`, renumber `Shift+M`
 
 - **A click** places the next number: ①, then ②, and so on.
 - **A drag** places the marker where you pressed, with a **tail** pointing to where you release,

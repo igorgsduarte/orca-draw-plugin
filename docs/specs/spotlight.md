@@ -1,6 +1,6 @@
 # Spotlight
 
-Version **0.10.0** · Status 📝 spec · Key `S`
+Version **0.11.0** · Status 📝 spec · Key `S`
 
 - Drag a rectangle, or hold Shift for a circle. Everything **outside every spotlight** is dimmed
   by 55%. Several spotlights share one dim layer.

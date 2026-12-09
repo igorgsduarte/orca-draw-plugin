@@ -20,7 +20,7 @@ Version **0.2.0** · Status ✅ shipped
 
 ## Flyout groups
 
-Version **0.7.0** · Status 📝 spec
+Version **0.8.0** · Status 📝 spec
 
 Markers, redact, highlighter and spotlight bring the tool count to 12, which is too many for one row. Tools are grouped into
 **flyouts**. Press and hold a group, or click its small ▾, to pick a tool from it. The group
@@ -31,7 +31,7 @@ button shows the last tool used from that group.
 | Select | Select |
 | Draw | Pen · Pencil · Highlighter |
 | Lines | Line · Arrow |
-| Shapes | Rectangle · Ellipse · Callout (0.16.0) |
+| Shapes | Rectangle · Ellipse · Callout (0.17.0) |
 | Annotate | Text · Marker · Spotlight · Redact |
 
 Keyboard shortcuts pick tools directly and ignore the groups.

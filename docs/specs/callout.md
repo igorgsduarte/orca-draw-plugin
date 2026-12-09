@@ -1,6 +1,6 @@
 # Callout
 
-Version **0.16.0** · Status 📝 spec · Key `Q`
+Version **0.17.0** · Status 📝 spec · Key `Q`
 
 - Drag to make a box, then type its text straight away.
 - The box is a rounded rectangle **filled with the current color**. Its text is white or black,

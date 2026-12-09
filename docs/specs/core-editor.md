@@ -40,4 +40,4 @@ primary color palette. Saving writes the annotated image back to the same file.
 - Saving a JPEG re-encodes it at quality 0.92, which loses some quality. PNG and WebP are
   written in their own format.
 - Shapes are flattened into the file when it's saved. Keeping them editable is
-  [editable-shapes.md](editable-shapes.md) (0.19.0).
+  [editable-shapes.md](editable-shapes.md) (0.20.0).

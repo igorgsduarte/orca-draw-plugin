@@ -1,6 +1,6 @@
 # Object eraser
 
-Version **0.12.0** · Status 📝 spec · Key `X`
+Version **0.13.0** · Status 📝 spec · Key `X`
 
 - Drag across shapes. Every **shape you touch** is removed when you release. While you drag,
   those shapes are shown faded. The whole drag is one undo step.

@@ -1,0 +1,32 @@
+{
+  "manifestVersion": 2,
+  "id": "image-canvas",
+  "name": "Image Canvas Editor",
+  "version": "0.3.0",
+  "description": "Draw on images: pen, pencil, lines, arrows, rectangles, circles and text, with a color palette. Copy the result, or send it straight to an agent terminal.",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "worker/worker.ts",
+  "contributes": {
+    "customEditors": [
+      {
+        "id": "image-canvas",
+        "title": "Image Canvas",
+        "extensions": [".png", ".jpg", ".jpeg", ".webp"],
+        "entry": "editor/main.ts",
+        "priority": "default",
+        "contentKind": "bytes",
+        "frame": "isolated"
+      }
+    ]
+  },
+  "capabilities": [
+    { "kind": "terminal:send" },
+    { "kind": "workspace:read" },
+    { "kind": "agent:read" },
+    { "kind": "storage:own" }
+  ]
+}

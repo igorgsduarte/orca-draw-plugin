@@ -1,0 +1,85 @@
+import { assert, test } from 'orca/testing'
+import { handles, hitHandle, hitShape, hitTest, moveShape, resizeShape } from './select'
+import type { Shape } from './shapes'
+
+const style = { color: '#000', width: 2 }
+const rect: Shape = { id: 1, kind: 'rect', from: { x: 10, y: 10 }, to: { x: 110, y: 60 }, filled: false, ...style }
+const circle: Shape = { id: 2, kind: 'ellipse', from: { x: 0, y: 0 }, to: { x: 100, y: 100 }, filled: false, ...style }
+const line: Shape = { id: 3, kind: 'line', from: { x: 0, y: 0 }, to: { x: 100, y: 0 }, ...style }
+const pen: Shape = { id: 4, kind: 'pen', points: [{ x: 0, y: 0 }, { x: 10, y: 10 }], ...style }
+
+test('an outlined rectangle is grabbed inside by the select tool, only on its edge otherwise', () => {
+  assert.equal(hitShape(rect, { x: 60, y: 35 }, 4, true), true)
+  assert.equal(hitShape(rect, { x: 60, y: 35 }, 4, false), false)
+  assert.equal(hitShape(rect, { x: 60, y: 11 }, 4, false), true)
+  assert.equal(hitShape(rect, { x: 200, y: 200 }, 4, true), false)
+})
+
+test('ellipse and line hits', () => {
+  assert.equal(hitShape(circle, { x: 50, y: 50 }, 4, true), true)
+  assert.equal(hitShape(circle, { x: 50, y: 50 }, 4, false), false)
+  assert.equal(hitShape(circle, { x: 99, y: 50 }, 4, false), true)
+  assert.equal(hitShape(circle, { x: 2, y: 2 }, 4, true), false) // the corner is outside a circle
+  assert.equal(hitShape(line, { x: 50, y: 3 }, 4), true)
+  assert.equal(hitShape(line, { x: 50, y: 20 }, 4), false)
+})
+
+test('hitTest returns the topmost shape', () => {
+  assert.equal(hitTest([circle, rect], { x: 50, y: 40 }, 4)?.id, 1)
+  assert.equal(hitTest([rect, circle], { x: 50, y: 40 }, 4)?.id, 2)
+})
+
+test('handles: 2 for a line, 8 for a rectangle, none for a pen stroke', () => {
+  assert.equal(handles(line).length, 2)
+  assert.equal(handles(rect).length, 8)
+  assert.equal(handles(pen).length, 0)
+  assert.equal(hitHandle(rect, { x: 111, y: 59 }, 5), 'se')
+  assert.equal(hitHandle(line, { x: 99, y: 1 }, 5), 'to')
+})
+
+test('move shifts every point', () => {
+  assert.deepEqual(moveShape(rect, 5, -5), { ...rect, from: { x: 15, y: 5 }, to: { x: 115, y: 55 } })
+  assert.deepEqual((moveShape(pen, 1, 1) as typeof pen & { points: unknown }).points, [
+    { x: 1, y: 1 },
+    { x: 11, y: 11 }
+  ])
+})
+
+test('resize by an edge keeps the opposite edge; shift on a corner keeps it square', () => {
+  const r = resizeShape(rect, 'e', { x: 200, y: 999 })
+  assert.deepEqual([r.kind === 'rect' && r.from, r.kind === 'rect' && r.to], [
+    { x: 10, y: 10 },
+    { x: 200, y: 60 }
+  ])
+  const sq = resizeShape(rect, 'se', { x: 60, y: 30 }, true)
+  if (sq.kind !== 'rect') throw new Error('kind changed')
+  assert.deepEqual(sq.from, { x: 10, y: 10 })
+  assert.deepEqual(sq.to, { x: 60, y: 60 })
+})
+
+const arrow: Shape = { id: 5, kind: 'arrow', from: { x: 0, y: 50 }, to: { x: 80, y: 50 }, ...style }
+const text: Shape = { id: 6, kind: 'text', at: { x: 10, y: 10 }, text: 'hello', size: 'M', fontSize: 20, ...style }
+
+test('arrows behave like lines: two end handles, hit along the shaft, shift snaps', () => {
+  assert.equal(handles(arrow).length, 2)
+  assert.equal(hitShape(arrow, { x: 40, y: 53 }, 4), true)
+  const a = resizeShape(arrow, 'to', { x: 80, y: 58 }, true)
+  if (a.kind !== 'arrow') throw new Error('kind changed')
+  assert.equal(a.to.y, 50)
+})
+
+test('text is grabbed by its box, moves by its anchor and has no resize handles', () => {
+  assert.equal(handles(text).length, 0)
+  assert.equal(hitShape(text, { x: 30, y: 20 }, 2), true)
+  assert.equal(hitShape(text, { x: 300, y: 20 }, 2), false)
+  const moved = moveShape(text, 5, 5)
+  if (moved.kind !== 'text') throw new Error('kind changed')
+  assert.deepEqual(moved.at, { x: 15, y: 15 })
+})
+
+test('resizing a line moves only the dragged end', () => {
+  const l = resizeShape(line, 'from', { x: 20, y: 30 })
+  if (l.kind !== 'line') throw new Error('kind changed')
+  assert.deepEqual(l.from, { x: 20, y: 30 })
+  assert.deepEqual(l.to, { x: 100, y: 0 })
+})

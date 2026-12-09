@@ -42,6 +42,18 @@ See [docs/](docs/README.md) for the decisions and one spec per feature,
 [docs/architecture.md](docs/architecture.md) for the code structure, and
 [CHANGELOG.md](CHANGELOG.md) for what each version changed.
 
+## Install
+
+In a terminal inside Orca:
+
+```sh
+orca plugin install igorgsduarte/orca-draw-plugin
+```
+
+Orca shows the access the plugin asks for (a Node worker to set the clipboard and to type into
+terminals) and the command to approve it. It's also listed in the
+[Orca plugin directory](https://www.onorca.dev/plugins/igorgsduarte/orca-draw-plugin).
+
 ## Develop
 
 ```sh

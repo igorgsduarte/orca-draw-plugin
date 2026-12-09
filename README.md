@@ -52,7 +52,7 @@ orca plugin install igorgsduarte/orca-draw-plugin
 
 Orca shows the access the plugin asks for (a Node worker to set the clipboard and to type into
 terminals) and the command to approve it. It's also listed in the
-[Orca plugin directory](https://www.onorca.dev/plugins/igorgsduarte/orca-draw-plugin).
+[Orca plugin directory](https://orca.dev/plugins/igorgsduarte/orca-draw-plugin).
 
 ## Develop
 

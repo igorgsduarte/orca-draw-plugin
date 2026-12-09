@@ -14,8 +14,12 @@ export type Shape =
   | ({ kind: 'line' | 'arrow'; from: Point; to: Point } & Style)
   | ({ kind: 'rect' | 'ellipse'; from: Point; to: Point; filled: boolean } & Style)
   | ({ kind: 'text'; at: Point; text: string; size: TextSize; fontSize: number } & Style)
+  /** A pasted or dropped picture. `src` keys a bitmap in the editor's session store; color and
+   *  width are unused (width is 0). */
+  | ({ kind: 'image'; from: Point; to: Point; src: number } & Style)
 
 export type TextShape = Extract<Shape, { kind: 'text' }>
+export type ImageShape = Extract<Shape, { kind: 'image' }>
 
 export const PALETTE = [
   '#000000',
@@ -99,4 +103,22 @@ export function isVisible(shape: Shape): boolean {
   }
   const r = normalizeRect(shape.from, shape.to)
   return r.w >= 1 || r.h >= 1
+}
+
+/** Where a pasted image goes: centered on `center`, scaled down (never up) to fit within `maxFrac`
+ *  of the canvas, and pushed inside the canvas. Returns its top-left and bottom-right corners. */
+export function placeImage(
+  imgW: number,
+  imgH: number,
+  canvasW: number,
+  canvasH: number,
+  center: Point,
+  maxFrac = 0.6
+): { from: Point; to: Point } {
+  const scale = Math.min(1, (canvasW * maxFrac) / imgW, (canvasH * maxFrac) / imgH)
+  const w = Math.max(1, Math.round(imgW * scale))
+  const h = Math.max(1, Math.round(imgH * scale))
+  const x = Math.round(Math.min(Math.max(center.x - w / 2, 0), canvasW - w))
+  const y = Math.round(Math.min(Math.max(center.y - h / 2, 0), canvasH - h))
+  return { from: { x, y }, to: { x: x + w, y: y + h } }
 }

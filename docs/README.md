@@ -18,7 +18,7 @@ then hand the result to a terminal agent.
 | 0.1.1 | [Select, move and resize](specs/select-move-resize.md) · [floating toolbar](specs/toolbar.md#floating-translucent-bar) | ✅ | `V` |
 | 0.2.0 | [Copy to clipboard](specs/copy-to-clipboard.md) · [arrow](specs/arrow.md) · [text S/M/L](specs/text.md) · [color popup](specs/toolbar.md#color-popup) | ✅ | `Ctrl+Shift+C` `A` `T` `C` |
 | 0.3.0 | [Send to terminal](specs/send-to-terminal.md) | ✅ | `Ctrl+Enter` |
-| 0.4.0 | [Paste or drop an image](specs/paste-image.md) | 📝 | `Ctrl+V` |
+| 0.4.0 | [Paste or drop an image](specs/paste-image.md) | ✅ | `Ctrl+V` |
 | 0.5.0 | [Numbered markers](specs/markers.md) | 📝 | `M` |
 | 0.6.0 | [PNG metadata: marks and snapshot info](specs/png-metadata.md) | 📝 | |
 | 0.7.0 | [Blender snapshot skill](specs/blender-snapshot-skill.md) | 📝 | `/blender-canvas` |

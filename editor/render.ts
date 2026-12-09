@@ -11,6 +11,10 @@ import {
 
 type Ctx = CanvasRenderingContext2D
 
+/** Pasted bitmaps for this editing session, keyed by an image shape's `src`. Entries stay while
+ *  the file is open, so undo and redo can bring an image back. */
+export const images = new Map<number, ImageBitmap>()
+
 function strokeSmooth(ctx: Ctx, pts: Point[]) {
   ctx.beginPath()
   ctx.moveTo(pts[0].x, pts[0].y)
@@ -128,6 +132,15 @@ export function drawShape(ctx: Ctx, s: Shape) {
         ctx.strokeText(line, s.at.x, y)
         ctx.fillText(line, s.at.x, y)
       })
+      break
+    }
+    case 'image': {
+      const bmp = images.get(s.src)
+      const r = normalizeRect(s.from, s.to)
+      if (bmp && r.w > 0 && r.h > 0) {
+        ctx.imageSmoothingQuality = 'high'
+        ctx.drawImage(bmp, r.x, r.y, r.w, r.h)
+      }
       break
     }
   }

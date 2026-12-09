@@ -1,6 +1,6 @@
 import { assert, test } from 'orca/testing'
 import { commit, createHistory, redo, undo } from './history'
-import { arrowHead, constrain, fontPx, isVisible, normalizeRect, pencilWidth } from './shapes'
+import { arrowHead, constrain, fontPx, isVisible, normalizeRect, pencilWidth, placeImage } from './shapes'
 
 test('normalizeRect handles a drag up and to the left', () => {
   assert.deepEqual(normalizeRect({ x: 10, y: 20 }, { x: 4, y: 5 }), { x: 4, y: 5, w: 6, h: 15 })
@@ -57,4 +57,24 @@ test('snapshot undo / redo, and a new commit drops the redo stack', () => {
   assert.equal(h.future.length, 0)
   const empty = createHistory<string[]>([])
   assert.equal(undo(empty), empty)
+})
+
+test('placeImage keeps a small image at its size, centered', () => {
+  assert.deepEqual(placeImage(100, 50, 1000, 800, { x: 500, y: 400 }), {
+    from: { x: 450, y: 375 },
+    to: { x: 550, y: 425 }
+  })
+})
+
+test('placeImage scales a large image to 60% of the canvas, keeping its ratio', () => {
+  const { from, to } = placeImage(4000, 1000, 1000, 800, { x: 500, y: 400 })
+  assert.deepEqual([to.x - from.x, to.y - from.y], [600, 150])
+  const tall = placeImage(500, 2000, 1000, 800, { x: 500, y: 400 })
+  assert.deepEqual([tall.to.x - tall.from.x, tall.to.y - tall.from.y], [120, 480])
+})
+
+test('placeImage keeps the image inside the canvas', () => {
+  const { from, to } = placeImage(200, 100, 1000, 800, { x: 10, y: 790 })
+  assert.deepEqual(from, { x: 0, y: 700 })
+  assert.deepEqual(to, { x: 200, y: 800 })
 })

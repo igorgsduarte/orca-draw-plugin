@@ -8,14 +8,14 @@ versions is [development-plan.md](development-plan.md).
 | File | Role |
 |---|---|
 | `orca-plugin.json` | Custom editor `image-canvas`: bytes, `.png .jpg .jpeg .webp`, isolated frame, `trusted-worker` (since 0.2.0), capabilities `terminal:send workspace:read agent:read storage:own` (since 0.3.0) |
-| `editor/shapes.ts` | Pure geometry and model: `Shape` types, `normalizeRect`, `constrain` (Shift), `pencilWidth`, `arrowHead`, `fontPx`. No DOM, so it can be tested in Node. |
-| `editor/select.ts` | Hit tests, handles, move and resize (pure) |
-| `editor/render.ts` | `drawShape`, `drawSelection` and `drawScene` (Canvas2D) |
+| `editor/shapes.ts` | Pure geometry and model: `Shape` types, `normalizeRect`, `constrain` (Shift), `pencilWidth`, `arrowHead`, `fontPx`, `placeImage` (since 0.4.0). No DOM, so it can be tested in Node. |
+| `editor/select.ts` | Hit tests, handles, move and resize, aspect-locked for images (pure) |
+| `editor/render.ts` | `drawShape`, `drawSelection` and `drawScene` (Canvas2D), and `images`, the session store of pasted bitmaps |
 | `editor/history.ts` | Snapshot undo/redo (pure) |
 | `editor/sync.ts` | `orca.document.session<ArrayBuffer>` with bytes decode and encode, plus `mimeFor(fileType)` |
 | `editor/clip.ts` | Chunked upload of the PNG to the worker, then Copy or Send |
 | `worker/send.ts` | Send targets (agents first), the default pick, path quoting, temp-file pruning (pure) |
-| `editor/main.ts` | DOM: toolbar, canvases, pointer handling, zoom, keys, encode and change |
+| `editor/main.ts` | DOM: toolbar, canvases, pointer handling, zoom, keys, paste and drop, encode and change |
 | `worker/worker.ts`, `worker/clipboard.ts` | Writes the PNG to a temp file, sets the OS clipboard, or types the path into a terminal (`send.targets`, `send.image`) |
 | `*.test.ts` | Geometry, selection, bytes sync with `mockEditorHost`, clipboard commands |
 

@@ -19,7 +19,7 @@
 | 0.1.1 | ✅ Select, move, resize · floating toolbar | [select](specs/select-move-resize.md) · [toolbar](specs/toolbar.md) | | | |
 | 0.2.0 | ✅ Copy via worker · arrow · text · color popup | [copy](specs/copy-to-clipboard.md) · [arrow](specs/arrow.md) · [text](specs/text.md) | | `trusted-worker` | |
 | 0.3.0 | ✅ T1 Send to terminal | [send-to-terminal](specs/send-to-terminal.md) | 0.2.0 worker upload | `terminal:send` `workspace:read` `agent:read` `storage:own` | M |
-| **0.4.0** | T18 Paste or drop an image | [paste-image](specs/paste-image.md) | | | M |
+| 0.4.0 | ✅ T18 Paste or drop an image | [paste-image](specs/paste-image.md) | | | M |
 | **0.5.0** | T2 Numbered markers | [markers](specs/markers.md) | | | M |
 | **0.6.0** | T3 PNG metadata (marks and snap info) | [png-metadata](specs/png-metadata.md) | T2 (markers in the list) | | M |
 | **0.7.0** | T4 Blender snapshot skill v1 | [blender-snapshot-skill](specs/blender-snapshot-skill.md) | T3 | none for the plugin | L |
@@ -72,7 +72,7 @@ Each task is done only when every item is checked:
 - **Manifest:** `terminal:send`, `workspace:read`, `agent:read`, `storage:own`.
 - **Done when:** one click types a quoted path into the default agent terminal, without Enter.
 
-### T18 · 0.4.0 · Paste or drop an image
+### T18 · 0.4.0 · Paste or drop an image ✅
 
 - Moved up from 0.20.0. Its only tie to T17 was keeping the pasted bytes in the file, so a
   pasted image is flattened on save like every other shape until T17 (0.20.0).

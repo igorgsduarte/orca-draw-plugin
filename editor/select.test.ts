@@ -83,3 +83,40 @@ test('resizing a line moves only the dragged end', () => {
   assert.deepEqual(l.from, { x: 20, y: 30 })
   assert.deepEqual(l.to, { x: 100, y: 0 })
 })
+
+const img: Shape = { id: 7, kind: 'image', from: { x: 100, y: 100 }, to: { x: 300, y: 200 }, src: 1, ...style, width: 0 }
+const box = (s: Shape) => {
+  if (s.kind !== 'image') throw new Error('kind changed')
+  return [s.from.x, s.from.y, s.to.x - s.from.x, s.to.y - s.from.y]
+}
+
+test('an image is grabbed anywhere inside, by any tool, and has 8 handles', () => {
+  assert.equal(handles(img).length, 8)
+  assert.equal(hitShape(img, { x: 200, y: 150 }, 4, false), true)
+  assert.equal(hitShape(img, { x: 302, y: 150 }, 4, false), true)
+  assert.equal(hitShape(img, { x: 320, y: 150 }, 4, false), false)
+  assert.equal(hitTest([rect, img], { x: 200, y: 150 }, 4)?.id, 7)
+  assert.equal(hitHandle(img, { x: 300, y: 200 }, 5), 'se')
+})
+
+test('a corner keeps the aspect ratio and the opposite corner', () => {
+  assert.deepEqual(box(resizeShape(img, 'se', { x: 500, y: 210 })), [100, 100, 400, 200])
+  assert.deepEqual(box(resizeShape(img, 'se', { x: 110, y: 300 })), [100, 100, 400, 200])
+  assert.deepEqual(box(resizeShape(img, 'nw', { x: 200, y: 0 })), [-100, 0, 400, 200])
+})
+
+test('an edge keeps the ratio, scaling across from the middle', () => {
+  assert.deepEqual(box(resizeShape(img, 'e', { x: 500, y: 0 })), [100, 50, 400, 200])
+  assert.deepEqual(box(resizeShape(img, 's', { x: 0, y: 150 })), [150, 100, 100, 50])
+})
+
+test('an image never flips or vanishes; shift frees the ratio', () => {
+  const tiny = box(resizeShape(img, 'se', { x: 0, y: 0 }))
+  assert.deepEqual(tiny.slice(0, 2), [100, 100])
+  assert.ok(tiny[2] >= 4 && tiny[3] >= 4 && Math.abs(tiny[2] / tiny[3] - 2) < 1e-9)
+  assert.deepEqual(box(resizeShape(img, 'se', { x: 150, y: 400 }, true)), [100, 100, 50, 300])
+})
+
+test('an image moves by both corners', () => {
+  assert.deepEqual(box(moveShape(img, 10, -10)), [110, 90, 200, 100])
+})

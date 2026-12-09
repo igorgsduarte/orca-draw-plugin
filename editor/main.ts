@@ -1,7 +1,7 @@
 import type { SendTarget, SendTargets } from '../worker/send'
 import { copyViaWorker, sendTargets, sendViaWorker } from './clip'
 import { commit, createHistory, redo, undo, type History } from './history'
-import { drawScene, drawSelection, drawShape } from './render'
+import { drawScene, drawSelection, drawShape, images } from './render'
 import {
   cursorFor,
   hitHandle,
@@ -19,6 +19,7 @@ import {
   font,
   fontPx,
   isVisible,
+  placeImage,
   type Point,
   type Shape,
   type TextShape,
@@ -121,6 +122,7 @@ style.textContent = `
     background: color-mix(in srgb, var(--orca-background) 62%, transparent);
     backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
   #status:empty { display: none; }
+  #viewport.drop { outline: 2px dashed #1e88e5; outline-offset: -6px; }
   #error { padding: 24px; }
   @media (max-width: 820px) {
     #bar { gap: 2px; padding: 5px 6px; }
@@ -349,7 +351,7 @@ function restyleSelected(patch: Partial<{ color: string; width: number; filled: 
       next = { ...next, size: patch.size, fontSize: fontPx(patch.size, base.width, base.height) } as Shape
     }
   } else {
-    if (patch.size) return
+    if (patch.size || s.kind === 'image') return
     next = { ...s, ...('color' in patch ? { color: patch.color! } : {}), ...('width' in patch ? { width: patch.width! } : {}) }
     if ('filled' in patch && (next.kind === 'rect' || next.kind === 'ellipse')) {
       next = { ...next, filled: patch.filled! }
@@ -772,6 +774,99 @@ overlay.addEventListener('pointercancel', () => {
   redrawOverlay()
 })
 
+// ---------- paste / drop an image ----------
+/** The middle of the part of the image you can see, in image pixels. */
+function viewCenter(): Point {
+  const v = viewport.getBoundingClientRect()
+  const o = overlay.getBoundingClientRect()
+  const left = Math.max(v.left, o.left)
+  const right = Math.min(v.right, o.right)
+  const top = Math.max(v.top, o.top)
+  const bottom = Math.min(v.bottom, o.bottom)
+  return toImage({ clientX: (left + right) / 2, clientY: (top + bottom) / 2 })
+}
+
+const isImageFile = (f: File) => f.type.startsWith('image/') || /\.(png|jpe?g|webp|gif|bmp|avif)$/i.test(f.name)
+
+/** Adds the images as shapes, centered on `at` (default: the view), each scaled to fit 60% of
+ *  the canvas. Several images cascade. One undo step; the last one comes out selected. */
+async function insertImages(files: Blob[], at?: Point) {
+  if (readOnly || !base || files.length === 0) {
+    return
+  }
+  commitText()
+  const results = await Promise.allSettled(files.map((f) => createImageBitmap(f)))
+  const bitmaps = results.flatMap((r) => (r.status === 'fulfilled' ? [r.value] : []))
+  if (!base || bitmaps.length === 0) {
+    flash("Couldn't read that image", 5000)
+    return
+  }
+  const center = at ?? viewCenter()
+  const step = 24 * px()
+  const added: Shape[] = bitmaps.map((bmp, i) => {
+    const src = nextId++
+    images.set(src, bmp)
+    const { from, to } = placeImage(bmp.width, bmp.height, base!.width, base!.height, {
+      x: center.x + i * step,
+      y: center.y + i * step
+    })
+    return { id: nextId++, kind: 'image', from, to, src, color, width: 0 }
+  })
+  selectedId = added[added.length - 1].id
+  applyHistory(commit(history, [...history.present, ...added]))
+  if (bitmaps.length < files.length) {
+    flash(`${files.length - bitmaps.length} of ${files.length} images couldn't be read`, 5000)
+  }
+}
+
+document.addEventListener('paste', (e) => {
+  const tag = (e.target as HTMLElement | null)?.tagName
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || readOnly || !base) {
+    return
+  }
+  const files = [...(e.clipboardData?.items ?? [])]
+    .filter((item) => item.kind === 'file' && item.type.startsWith('image/'))
+    .map((item) => item.getAsFile())
+    .filter((f): f is File => f !== null)
+  e.preventDefault()
+  if (files.length === 0) {
+    flash('No image on the clipboard')
+    return
+  }
+  void insertImages(files)
+})
+
+const draggingFiles = (e: DragEvent) => !readOnly && !!base && !!e.dataTransfer?.types.includes('Files')
+let dragDepth = 0
+window.addEventListener('dragenter', (e) => {
+  if (!draggingFiles(e)) return
+  dragDepth++
+  viewport.classList.add('drop')
+})
+window.addEventListener('dragleave', () => {
+  if (dragDepth > 0 && --dragDepth === 0) viewport.classList.remove('drop')
+})
+window.addEventListener('dragover', (e) => {
+  if (!draggingFiles(e)) return
+  e.preventDefault()
+  e.dataTransfer!.dropEffect = 'copy'
+})
+window.addEventListener('drop', (e) => {
+  dragDepth = 0
+  viewport.classList.remove('drop')
+  if (!draggingFiles(e)) return
+  e.preventDefault()
+  const files = [...e.dataTransfer!.files].filter(isImageFile)
+  if (files.length === 0) {
+    flash('Only image files can be dropped here')
+    return
+  }
+  // Dropped on the image: centered where it landed. Elsewhere: centered in the view.
+  const r = overlay.getBoundingClientRect()
+  const onImage = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom
+  void insertImages(files, onImage ? toImage(e) : undefined)
+})
+
 // ---------- keyboard ----------
 window.addEventListener('keydown', (e) => {
   const tag = (e.target as HTMLElement).tagName
@@ -1052,6 +1147,8 @@ async function loadBase(bytes: ArrayBuffer) {
   base = bitmap
   originalBytes = bytes
   closeTextEditor()
+  for (const bmp of images.values()) bmp.close()
+  images.clear()
   history = createHistory([])
   live = null
   selectedId = null

@@ -1,6 +1,6 @@
 # Image Canvas Editor (Orca plugin)
 
-Open a `.png`, `.jpg`/`.jpeg` or `.webp` file in Orca and draw on it:
+Open a `.png`, `.jpg`/`.jpeg` or `.webp` file in Orca and draw on it, or paste other images into it:
 
 | Tool | Key | Notes |
 |---|---|---|
@@ -13,6 +13,7 @@ Open a `.png`, `.jpg`/`.jpeg` or `.webp` file in Orca and draw on it:
 | Ellipse / circle | `E` | `Shift` draws a circle |
 | Text | `T` | Click to type. `Enter` finishes, `Shift+Enter` adds a line, `Esc` cancels. Double-click a text, or press `Enter` on a selected one, to edit it. |
 | Text size | `1` `2` `3` | Small, Medium, Large. They scale with the image. |
+| Paste image | `Ctrl+V` | Or drop an image file. It's scaled to fit 60% of the canvas. Corners and edges keep its proportions; hold `Shift` to stretch. |
 | Colors | `C` | Opens a popup with the palette and a custom picker |
 | Fill on/off | `F` | Applies to rectangle and ellipse |
 | Undo / Redo | `Ctrl+Z` / `Ctrl+Shift+Z` | |

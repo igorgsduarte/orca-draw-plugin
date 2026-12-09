@@ -2,8 +2,8 @@
   "manifestVersion": 2,
   "id": "image-canvas",
   "name": "Image Canvas Editor",
-  "version": "0.3.0",
-  "description": "Draw on images: pen, pencil, lines, arrows, rectangles, circles and text, with a color palette. Copy the result, or send it straight to an agent terminal.",
+  "version": "0.4.0",
+  "description": "Draw on images: pen, pencil, lines, arrows, rectangles, circles, text and pasted images, with a color palette. Copy the result, or send it straight to an agent terminal.",
   "engines": {
     "orca": ">=1.4.248"
   },

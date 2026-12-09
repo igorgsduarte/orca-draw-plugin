@@ -2,6 +2,12 @@
 
 One feature per version. The plan is in [docs/development-plan.md](docs/development-plan.md).
 
+## 0.4.0
+
+- **Paste or drop an image** (`Ctrl+V`): it becomes an image shape, scaled to fit 60% of the
+  canvas and centered in the view (or where it was dropped). Move, delete and resize it like any
+  shape; resizing keeps its proportions unless `Shift` is held. Saved flattened into the file.
+
 ## 0.3.0
 
 - **Send to terminal** (`Ctrl+Enter`): a split button next to Copy types the image's path into an
